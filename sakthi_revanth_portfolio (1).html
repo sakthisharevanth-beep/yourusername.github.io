@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>U. Sakthi Revanth Kumar — Medical Writer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0c0f14;
+  --deep: #111827;
+  --navy: #0f1f3d;
+  --teal: #0e7490;
+  --teal-light: #22d3ee;
+  --teal-soft: #ecfeff;
+  --gold: #b45309;
+  --gold-light: #f59e0b;
+  --gold-soft: #fffbeb;
+  --slate: #475569;
+  --muted: #94a3b8;
+  --line: #e2e8f0;
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --cream: #fefce8;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--deep); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 2px; }
+
+/* ══════════════════════════════════
+   NAV
+══════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(11,15,20,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center;
+  padding: 0 2.5rem;
+  height: 60px;
+}
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.02em;
+  margin-right: auto;
+}
+.nav-brand span { color: var(--teal-light); }
+.nav-links { display: flex; gap: 0.2rem; }
+.nav-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 0.4rem 0.8rem;
+  border-radius: 3px;
+  transition: all 0.2s;
+}
+.nav-links a:hover { color: white; background: rgba(255,255,255,0.06); }
+.nav-cta {
+  margin-left: 1.5rem;
+  background: var(--teal);
+  color: white !important;
+  padding: 0.45rem 1rem !important;
+  border-radius: 3px !important;
+  font-weight: 700 !important;
+}
+.nav-cta:hover { background: #0891b2 !important; }
+
+/* ══════════════════════════════════
+   HERO
+══════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  background: var(--deep);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 6rem 6% 4rem;
+  position: relative;
+  overflow: hidden;
+  gap: 4rem;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 10% 50%, rgba(14,116,144,0.18) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 20%, rgba(180,83,9,0.08) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 90%, rgba(14,116,144,0.06) 0%, transparent 40%);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-left { position: relative; z-index: 2; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.2s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--teal-light);
+}
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 900;
+  color: white;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.4rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.35s forwards;
+}
+
+.hero-role {
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 2vw, 1.55rem);
+  color: #94a3b8;
+  margin-bottom: 1.8rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.5s forwards;
+}
+.hero-role em { color: var(--gold-light); font-style: normal; }
+
+.hero-tagline {
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  color: #64748b;
+  line-height: 1.75;
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.1rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.65s forwards;
+}
+
+.hero-creds {
+  display: flex; flex-wrap: wrap; gap: 0.6rem;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.8s forwards;
+}
+.cred-pill {
+  background: rgba(14,116,144,0.12);
+  border: 1px solid rgba(14,116,144,0.3);
+  color: var(--teal-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.95s forwards;
+}
+.btn-primary {
+  background: var(--teal);
+  color: white;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  border-radius: 3px;
+  transition: all 0.2s;
+  border: none; cursor: pointer;
+}
+.btn-primary:hover { background: #0891b2; transform: translateY(-1px); }
+.btn-outline {
+  background: transparent;
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  border-radius: 3px;
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.btn-outline:hover { border-color: rgba(255,255,255,0.3); color: white; }
+
+/* Hero Right — Stats Panel */
+.hero-right {
+  position: relative; z-index: 2;
+  opacity: 0;
+  animation: fadeIn 0.9s ease 1s forwards;
+}
+.stats-panel {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+.stat-card {
+  background: rgba(14,116,144,0.06);
+  border: 1px solid rgba(14,116,144,0.15);
+  border-radius: 8px;
+  padding: 1.2rem;
+  text-align: center;
+}
+.stat-card.gold-card {
+  background: rgba(180,83,9,0.06);
+  border-color: rgba(245,158,11,0.2);
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--teal-light);
+  line-height: 1;
+  display: block;
+}
+.gold-card .stat-num { color: var(--gold-light); }
+.stat-lbl { font-size: 0.68rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.3rem; }
+
+.expertise-list {
+  margin-top: 1.2rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exp-item {
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+.exp-item:last-child { border-bottom: none; }
+.exp-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-light); flex-shrink: 0; }
+.exp-item span:last-child { margin-left: auto; font-size: 0.68rem; color: #475569; }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+/* ══════════════════════════════════
+   SECTIONS
+══════════════════════════════════ */
+section { padding: 5rem 6%; }
+
+.section-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal);
+  font-weight: 700;
+  display: flex; align-items: center; gap: 0.7rem;
+  margin-bottom: 0.7rem;
+}
+.section-eyebrow::after { content: ''; flex:1; max-width: 40px; height: 1px; background: var(--teal); }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 0.6rem;
+}
+.section-sub {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.1rem;
+  color: var(--slate);
+  margin-bottom: 3rem;
+  max-width: 580px;
+}
+
+/* ══════════════════════════════════
+   ABOUT
+══════════════════════════════════ */
+#about { background: white; }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: start;
+}
+.about-text p {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.1rem;
+  color: var(--slate);
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+}
+.about-text p strong { color: var(--ink); font-weight: 600; }
+
+.quote-block {
+  border-left: 3px solid var(--teal);
+  padding: 1.2rem 1.5rem;
+  background: var(--teal-soft);
+  border-radius: 0 6px 6px 0;
+  margin: 1.5rem 0;
+}
+.quote-block p {
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-size: 1.15rem !important;
+  color: #0f172a !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+}
+
+.competencies {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem;
+}
+.comp-item {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--slate);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.comp-icon { color: var(--teal); font-size: 0.8rem; flex-shrink: 0; }
+
+.about-right {}
+.credential-stack { display: flex; flex-direction: column; gap: 1rem; }
+.cred-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.cred-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+.cred-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--teal);
+}
+.cred-card.gold::before { background: var(--gold-light); }
+.cred-card-title { font-weight: 700; font-size: 0.88rem; color: var(--ink); margin-bottom: 0.2rem; }
+.cred-card-org { font-size: 0.78rem; color: var(--teal); margin-bottom: 0.3rem; font-weight: 700; letter-spacing: 0.03em; }
+.cred-card.gold .cred-card-org { color: var(--gold); }
+.cred-card-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+/* ══════════════════════════════════
+   EXPERIENCE
+══════════════════════════════════ */
+#experience { background: var(--bg); }
+.timeline { position: relative; max-width: 900px; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 140px; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--teal), transparent);
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+.timeline-date {
+  padding-right: 2rem;
+  text-align: right;
+  font-size: 0.75rem;
+  color: var(--teal);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding-top: 0.2rem;
+  line-height: 1.4;
+}
+.timeline-dot {
+  position: absolute;
+  left: 132px;
+  top: 6px;
+  width: 16px; height: 16px;
+  background: var(--teal);
+  border-radius: 50%;
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--teal);
+  z-index: 1;
+}
+.timeline-content {
+  padding-left: 2rem;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.5rem 1.8rem;
+  margin-left: 1rem;
+  transition: box-shadow 0.2s;
+}
+.timeline-content:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
+.timeline-role {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+.timeline-org {
+  font-size: 0.82rem;
+  color: var(--teal);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+.timeline-bullets { list-style: none; }
+.timeline-bullets li {
+  font-size: 0.88rem;
+  color: var(--slate);
+  line-height: 1.6;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex; gap: 0.7rem; align-items: flex-start;
+}
+.timeline-bullets li:last-child { border-bottom: none; }
+.tbl-dot { color: var(--teal); flex-shrink: 0; margin-top: 0.2rem; }
+
+/* ══════════════════════════════════
+   PORTFOLIO SAMPLES
+══════════════════════════════════ */
+#portfolio { background: var(--deep); }
+#portfolio .section-eyebrow { color: var(--teal-light); }
+#portfolio .section-eyebrow::after { background: var(--teal-light); }
+#portfolio .section-title { color: white; }
+#portfolio .section-sub { color: #64748b; }
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.portfolio-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.25s;
+  cursor: pointer;
+}
+.portfolio-card:hover {
+  border-color: rgba(14,116,144,0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(14,116,144,0.15);
+}
+.portfolio-card-top {
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  min-height: 180px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.portfolio-type {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+.type-clinical { color: #22d3ee; }
+.type-regulatory { color: #f59e0b; }
+.type-medcomms { color: #a78bfa; }
+.type-research { color: #34d399; }
+.type-patient { color: #fb923c; }
+
+.portfolio-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  line-height: 1.3;
+  margin-bottom: 0.7rem;
+}
+.portfolio-excerpt {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.9rem;
+  color: #64748b;
+  line-height: 1.6;
+}
+.portfolio-card-bottom {
+  padding: 1rem 1.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.portfolio-meta { font-size: 0.72rem; color: #475569; letter-spacing: 0.04em; }
+.portfolio-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.p-tag {
+  font-size: 0.62rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.p-tag-teal { background: rgba(14,116,144,0.2); color: #22d3ee; }
+.p-tag-gold { background: rgba(180,83,9,0.2); color: #f59e0b; }
+.p-tag-purple { background: rgba(167,139,250,0.15); color: #a78bfa; }
+
+/* Wide card for regulatory */
+.portfolio-wide {
+  grid-column: span 2;
+}
+.portfolio-wide .portfolio-card-top { min-height: 140px; }
+
+/* ── Expanded sample modal ── */
+.sample-expanded {
+  display: none;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(14,116,144,0.2);
+  border-radius: 10px;
+  padding: 2rem;
+  margin-top: 1rem;
+  animation: fadeIn 0.3s ease;
+}
+.sample-expanded.open { display: block; }
+.sample-expanded h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: white;
+  margin-bottom: 0.4rem;
+}
+.sample-expanded .sample-meta {
+  font-size: 0.75rem;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.sample-body {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem;
+  color: #94a3b8;
+  line-height: 1.85;
+  max-height: 400px;
+  overflow-y: auto;
+}
+.sample-body p { margin-bottom: 1rem; }
+.sample-body h4 { font-family: 'Playfair Display', serif; color: #cbd5e1; font-size: 1rem; margin: 1.2rem 0 0.4rem; }
+.sample-body strong { color: #e2e8f0; }
+.close-sample {
+  margin-top: 1rem;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #64748b;
+  padding: 0.4rem 1rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-family: 'Lato', sans-serif;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+.close-sample:hover { color: white; border-color: rgba(255,255,255,0.3); }
+
+/* ══════════════════════════════════
+   SERVICES
+══════════════════════════════════ */
+#services { background: white; }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.service-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.8rem;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.service-card:hover::after { transform: scaleX(1); }
+.service-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+.service-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+.service-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+.service-desc {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.95rem;
+  color: var(--slate);
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+.service-deliverables { list-style: none; }
+.service-deliverables li {
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding: 0.25rem 0;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.service-deliverables li::before { content: '→'; color: var(--teal); font-size: 0.75rem; }
+
+/* ══════════════════════════════════
+   SKILLS
+══════════════════════════════════ */
+#skills { background: var(--bg); }
+.skills-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+.skill-category { margin-bottom: 1.5rem; }
+.skill-cat-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skill-tag {
+  background: white;
+  border: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--slate);
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  font-weight: 400;
+  transition: all 0.15s;
+}
+.skill-tag:hover { border-color: var(--teal); color: var(--teal); }
+.skill-tag.strong {
+  background: var(--teal-soft);
+  border-color: rgba(14,116,144,0.25);
+  color: #0e7490;
+  font-weight: 700;
+}
+
+.tools-list {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+}
+.tool-item {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  font-size: 0.82rem;
+  color: var(--slate);
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.tool-dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; flex-shrink: 0; }
+
+/* ══════════════════════════════════
+   CONTACT
+══════════════════════════════════ */
+#contact {
+  background: var(--deep);
+  text-align: center;
+  padding: 6rem 6%;
+}
+#contact .section-eyebrow { justify-content: center; color: var(--teal-light); }
+#contact .section-eyebrow::after { display: none; }
+#contact .section-title { color: white; text-align: center; }
+#contact .section-sub { color: #64748b; margin: 0 auto 3rem; text-align: center; }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+}
+.contact-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px;
+  padding: 1.5rem;
+  transition: all 0.2s;
+}
+.contact-card:hover {
+  border-color: rgba(14,116,144,0.3);
+  background: rgba(14,116,144,0.05);
+}
+.contact-icon { font-size: 1.5rem; margin-bottom: 0.8rem; display: block; }
+.contact-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: #475569; margin-bottom: 0.3rem; font-weight: 700; }
+.contact-value { font-size: 0.88rem; color: #94a3b8; word-break: break-all; }
+.contact-value a { color: var(--teal-light); text-decoration: none; }
+.contact-value a:hover { text-decoration: underline; }
+
+.availability-badge {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: rgba(34,211,238,0.08);
+  border: 1px solid rgba(34,211,238,0.2);
+  border-radius: 20px;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.8rem;
+  color: var(--teal-light);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-top: 1rem;
+}
+.avail-dot {
+  width: 8px; height: 8px;
+  background: #22d3ee;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+/* ══════════════════════════════════
+   FOOTER
+══════════════════════════════════ */
+footer {
+  background: #060810;
+  padding: 2rem 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+footer p { font-size: 0.78rem; color: #334155; }
+footer span { color: #475569; font-size: 0.75rem; }
+
+/* ══════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════ */
+@media(max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; padding-top: 7rem; gap: 2rem; }
+  .hero-right { display: none; }
+  .portfolio-grid { grid-template-columns: 1fr 1fr; }
+  .portfolio-wide { grid-column: span 1; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-right { order: -1; }
+  .credential-stack { flex-direction: row; flex-wrap: wrap; }
+  .cred-card { flex: 1; min-width: 200px; }
+}
+@media(max-width: 700px) {
+  nav { padding: 0 1.2rem; }
+  .nav-links { display: none; }
+  section { padding: 3.5rem 5%; }
+  .hero { padding: 5rem 5% 3rem; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .skills-layout { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .timeline::before { display: none; }
+  .timeline-item { grid-template-columns: 1fr; }
+  .timeline-date { text-align: left; padding-right: 0; margin-bottom: 0.4rem; }
+  .timeline-dot { display: none; }
+  .timeline-content { margin-left: 0; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-brand">Sakthi <span>Revanth</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact" class="nav-cta">Hire Me</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">Medical Writer · Subject Matter Expert</div>
+    <div class="hero-name">U. Sakthi<br>Revanth Kumar</div>
+    <div class="hero-role">PharmD · <em>CPC-Certified</em> · Medical Writer</div>
+    <p class="hero-tagline">
+      Every document I deliver carries the precision of someone who has <em style="color:#94a3b8;">lived the clinical environment</em> — translating real patient-care knowledge into scientifically rigorous, audit-ready content.
+    </p>
+    <div class="hero-creds">
+      <span class="cred-pill">PharmD · 6-Year Programme</span>
+      <span class="cred-pill">CPC Certified</span>
+      <span class="cred-pill">ICH · FDA · EMA</span>
+      <span class="cred-pill">Antimicrobial Stewardship</span>
+      <span class="cred-pill">TCP International Inc.</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn-primary">View Writing Samples</a>
+      <a href="#contact" class="btn-outline">Hire Me</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stats-panel">
+      <div class="stat-card">
+        <span class="stat-num">5</span>
+        <div class="stat-lbl">Clinical Specialties</div>
+      </div>
+      <div class="stat-card gold-card">
+        <span class="stat-num">1+</span>
+        <div class="stat-lbl">Years Hospital Practice</div>
+      </div>
+      <div class="stat-card gold-card">
+        <span class="stat-num">ICH</span>
+        <div class="stat-lbl">E3 / E6 / M4 Guidelines</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">800</span>
+        <div class="stat-lbl">Bed Tertiary Hospital</div>
+      </div>
+    </div>
+    <div class="expertise-list">
+      <div class="exp-item"><span class="exp-dot"></span> Clinical Study Reports (CSR) <span>ICH E3</span></div>
+      <div class="exp-item"><span class="exp-dot"></span> Regulatory Dossiers — CTD/eCTD <span>FDA·EMA</span></div>
+      <div class="exp-item"><span class="exp-dot"></span> Systematic Literature Reviews <span>PubMed</span></div>
+      <div class="exp-item"><span class="exp-dot"></span> Medical Communications Writing <span>MedComms</span></div>
+      <div class="exp-item"><span class="exp-dot"></span> Pharmacovigilance & ADR Narratives <span>Safety</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     ABOUT
+══════════════════════════════════ -->
+<section id="about">
+  <div class="section-eyebrow">About Me</div>
+  <div class="section-title">Clinically Trained.<br>Scientifically Rigorous.</div>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I am a <strong>PharmD-qualified Subject Matter Expert and Medical Communication Writer</strong> currently working at TCP International Inc., bringing over one year of clinical hospital practice across five specialties at an 800-bed government tertiary care teaching hospital.</p>
+
+      <p>What sets me apart is that my writing is not borrowed from textbooks — it comes from <strong>direct patient-care experience</strong>. I have applied medication therapy management, monitored adverse drug reactions, conducted pharmacokinetic dose optimisations, and delivered patient counselling in high-acuity clinical settings. That clinical fluency is in every document I produce.</p>
+
+      <div class="quote-block">
+        <p>"Every document I deliver is written with the precision of someone who has lived the clinical environment — translating real patient-care knowledge into scientifically rigorous, audit-ready content."</p>
+      </div>
+
+      <p>I hold a <strong>Certified Professional Medical Coder (CPC)</strong> credential, a Master Certificate in Antimicrobial Stewardship, and I am actively advancing in ICH E3/E6/M4, FDA, and EMA regulatory writing — with completed mock CSR, clinical trial protocol, and regulatory synopsis samples as evidence of my regulatory competency.</p>
+
+      <p>I am open to <strong>Medical Communication Writer, Medical Writer</strong>, and related roles — available for <strong>freelance, remote, contract, and full-time</strong> opportunities globally.</p>
+
+      <div class="competencies">
+        <div class="comp-item"><span class="comp-icon">✦</span> Medical & Scientific Writing</div>
+        <div class="comp-item"><span class="comp-icon">✦</span> Regulatory Writing (ICH/FDA/EMA)</div>
+        <div class="comp-item"><span class="comp-icon">✦</span> Clinical Study Reports (CSR)</div>
+        <div class="comp-item"><span class="comp-icon">✦</span> Clinical Trial Protocol Writing</div>
+        <div class="comp-item"><span class="comp-icon">✦</span> Systematic Literature Review</div>
+        <div class="comp-item"><span class="comp-icon">✦</span> Pharmacovigilance & ADR Writing</div>
+        <div class="comp-item"><span class="comp-icon">✦</span> CTD / eCTD Documentation</div>
+        <div class="comp-item"><span class="comp-icon">✦</span> Medical Coding (ICD-10 / CPT)</div>
+      </div>
+    </div>
+
+    <div class="about-right">
+      <div class="credential-stack">
+        <div class="cred-card">
+          <div class="cred-card-title">Doctor of Pharmacy (PharmD)</div>
+          <div class="cred-card-org">The Erode College of Pharmacy · 2019–2025</div>
+          <div class="cred-card-desc">6-year integrated programme covering pharmacology, clinical pharmacokinetics, drug regulatory affairs, biopharmaceutics, evidence-based medicine, and hospital pharmacy practice.</div>
+        </div>
+        <div class="cred-card gold">
+          <div class="cred-card-title">Certified Professional Medical Coder (CPC)</div>
+          <div class="cred-card-org">Aug – Oct 2025</div>
+          <div class="cred-card-desc">ICD-10-CM, CPT, HCPCS Level II coding — providing deep content precision for clinical documentation.</div>
+        </div>
+        <div class="cred-card">
+          <div class="cred-card-title">Master Certificate — Antimicrobial Stewardship</div>
+          <div class="cred-card-org">Geethanjali University, Udaipur</div>
+          <div class="cred-card-desc">Specialist-level certification enabling authoritative writing in infectious disease, antibiotic resistance, and clinical microbiology.</div>
+        </div>
+        <div class="cred-card gold">
+          <div class="cred-card-title">Subject Matter Expert — Medical Communication Writer</div>
+          <div class="cred-card-org">TCP International Inc. · Jan 2026 – Present</div>
+          <div class="cred-card-desc">Developing and delivering scientifically accurate medical communications content for global healthcare clients — including promotional materials, medical education content, drug monographs, and structured scientific summaries — grounded in peer-reviewed evidence and aligned with regulatory standards.</div>
+        </div>
+        <div class="cred-card">
+          <div class="cred-card-title">Clinical Pharmacist — Hospital Rotational</div>
+          <div class="cred-card-org">Tiruppur Govt. Medical College & Hospital · 2024–2025</div>
+          <div class="cred-card-desc">800-bed tertiary care teaching hospital — General Medicine, Surgery, Paediatrics, Gynaecology, and Emergency rotations.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     EXPERIENCE
+══════════════════════════════════ -->
+<section id="experience">
+  <div class="section-eyebrow">Professional Experience</div>
+  <div class="section-title">Where Clinical Meets Scientific</div>
+  <p class="section-sub">A dual background in medical writing and direct clinical practice — a combination rare in the field.</p>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-date">Jan 2026<br>Present</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-role">Subject Matter Expert — Medical Communication Writer</div>
+        <div class="timeline-org">TCP International Inc. · Coimbatore, Tamil Nadu</div>
+        <ul class="timeline-bullets">
+          <li><span class="tbl-dot">▸</span> Author scientifically accurate medical and pharmaceutical content across multiple therapeutic areas, grounded in peer-reviewed literature for professional and regulatory audiences.</li>
+          <li><span class="tbl-dot">▸</span> Execute systematic PubMed literature searches and critical appraisal of clinical studies — synthesising findings into evidence-based documents with full referencing integrity.</li>
+          <li><span class="tbl-dot">▸</span> Translate complex clinical trial data into compliance-ready documents including medical education materials, drug monographs, and structured summaries.</li>
+          <li><span class="tbl-dot">▸</span> Review and quality-check medical documents for scientific accuracy, consistency, and regulatory alignment prior to publication or submission.</li>
+          <li><span class="tbl-dot">▸</span> Developing expertise in ICH E3/E6/M4, FDA, and EMA guidelines — producing mock CSR summaries, clinical trial protocol sections, and regulatory synopses.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Oct 2024<br>Oct 2025</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-role">Clinical Pharmacist — Hospital Rotational Posting</div>
+        <div class="timeline-org">Tiruppur Government Medical College & Hospital · 800-bed Tertiary Care Teaching Hospital</div>
+        <ul class="timeline-bullets">
+          <li><span class="tbl-dot">▸</span> Applied medication therapy management, ADR monitoring, and pharmacokinetic dose optimisation in high-acuity clinical settings across 5 specialties.</li>
+          <li><span class="tbl-dot">▸</span> Contributed to the hospital's Antimicrobial Stewardship Programme (AMSP): evaluated antibiotic regimens, de-escalation strategies, and resistance patterns.</li>
+          <li><span class="tbl-dot">▸</span> Conducted prescription and drug audits, IV compatibility checks, and drug interaction analysis using Micromedex, Lexicomp, Medscape, and MDcalc.</li>
+          <li><span class="tbl-dot">▸</span> Delivered structured patient counselling across therapeutic areas — reinforcing the ability to communicate complex clinical information with clarity.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Research</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-role">Academic Research — Bacteriological & Resistance Profiling</div>
+        <div class="timeline-org">Original Research Project · Infectious Disease</div>
+        <ul class="timeline-bullets">
+          <li><span class="tbl-dot">▸</span> Conducted original study analysing microbial pathogens and susceptibility/resistance profiles in diabetic foot ulcer patients — directly applicable to antimicrobial and infectious disease therapeutic area writing.</li>
+          <li><span class="tbl-dot">▸</span> Presented and attended 6+ national pharmaceutical and clinical conferences including the 73rd Indian Pharmaceutical Congress, Hyderabad.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PORTFOLIO
+══════════════════════════════════ -->
+<section id="portfolio">
+  <div class="section-eyebrow">Writing Portfolio</div>
+  <div class="section-title">Real Work. Real Science.</div>
+  <p class="section-sub">A curated selection of original medical writing samples spanning clinical research, regulatory documentation, medical communications, and patient education.</p>
+
+  <div class="portfolio-grid">
+
+    <!-- Card 1 — Abstract -->
+    <div class="portfolio-card" onclick="toggleSample('s1', this)">
+      <div class="portfolio-card-top">
+        <div>
+          <div class="portfolio-type type-clinical">Clinical Research · Abstract</div>
+          <div class="portfolio-title">Mono vs. Dual Antiplatelet Therapy in Secondary Prevention of Vascular Events</div>
+        </div>
+        <p class="portfolio-excerpt">Retrospective observational study comparing clopidogrel monotherapy against aspirin-clopidogrel dual therapy in post-ischaemic stroke patients across a 6-month period.</p>
+      </div>
+      <div class="portfolio-card-bottom">
+        <span class="portfolio-meta">Neurology · Retrospective Study · N=multiple groups</span>
+        <div class="portfolio-tags">
+          <span class="p-tag p-tag-teal">Abstract</span>
+          <span class="p-tag p-tag-gold">Cardiology</span>
+        </div>
+      </div>
+    </div>
+    <div class="sample-expanded" id="s1">
+      <h3>Mono vs. Dual Antiplatelet Therapy — Abstract</h3>
+      <div class="sample-meta">Clinical Research Abstract · Retrospective Observational Study · Neurology Department, Tertiary Care Hospital</div>
+      <div class="sample-body">
+        <p><strong>Background:</strong> Antiplatelet therapy is a cornerstone of secondary stroke prevention. This study was designed to determine whether the addition of aspirin to clopidogrel confers a clinically meaningful advantage over clopidogrel alone in preventing recurrent vascular events following ischaemic stroke.</p>
+        <h4>Study Design & Methods</h4>
+        <p>A retrospective observational study conducted over a six-month period in the Neurology department of a tertiary care teaching hospital. Patients with a confirmed diagnosis of ischaemic stroke meeting the study inclusion criteria were enrolled and followed for recurrent vascular events.</p>
+        <h4>Key Findings</h4>
+        <p>Of the total study population, 34.2% of patients experienced a recurrence of vascular events. In the dual therapy cohort, 36.3% reached the primary endpoint compared to 20% in the monotherapy group. Ischaemic stroke as the qualifying event was documented in 31% of dual therapy patients versus 5% in the monotherapy group.</p>
+        <p>Risk factor analysis revealed hypertension in 30% of dual therapy patients (vs. 3% mono), diabetes in 16% (vs. 4%), hypercholesterolaemia in 19% (vs. 4%), and smoking history in 11% (vs. 2%).</p>
+        <h4>Conclusion</h4>
+        <p>Dual antiplatelet therapy demonstrated greater prominence over monotherapy in this study population. The findings contribute to the ongoing clinical discourse on optimising secondary vascular prevention strategies in post-stroke patients.</p>
+        <p><em>Keywords: Antiplatelet Therapy; Monotherapy; Dual Therapy; Secondary Prevention; Ischaemic Stroke</em></p>
+      </div>
+      <button class="close-sample" onclick="toggleSample('s1', null, true)">Close ✕</button>
+    </div>
+
+    <!-- Card 2 — Case Study -->
+    <div class="portfolio-card" onclick="toggleSample('s2', this)">
+      <div class="portfolio-card-top">
+        <div>
+          <div class="portfolio-type type-clinical">Case Report · ADR Narrative</div>
+          <div class="portfolio-title">Amiodarone-Induced Thrombophlebitis: Case Report & Clinical Analysis</div>
+        </div>
+        <p class="portfolio-excerpt">Detailed case report documenting peripheral IV amiodarone-induced thrombophlebitis in a 47-year-old patient with dilated cardiomyopathy, with Naranjo causality assessment and management recommendations.</p>
+      </div>
+      <div class="portfolio-card-bottom">
+        <span class="portfolio-meta">Cardiology · ADR Report · Naranjo Score: 7 (Probable)</span>
+        <div class="portfolio-tags">
+          <span class="p-tag p-tag-teal">Case Report</span>
+          <span class="p-tag p-tag-purple">Pharmacovigilance</span>
+        </div>
+      </div>
+    </div>
+    <div class="sample-expanded" id="s2">
+      <h3>Amiodarone-Induced Thrombophlebitis — Case Report</h3>
+      <div class="sample-meta">Case Report · ADR Narrative · Cardiology · Pharmacovigilance Documentation</div>
+      <div class="sample-body">
+        <p><strong>Abstract:</strong> Amiodarone, a Class III antiarrhythmic agent, is widely employed in the management of atrial and ventricular arrhythmias. Despite its therapeutic efficacy, peripheral intravenous administration is frequently associated with thrombophlebitis — an inflammation of the venous tunica intima characterised by pain, erythema, and oedema.</p>
+        <h4>Case Presentation</h4>
+        <p>A 47-year-old male presented to the cardiology OPD with dyspnoea and palpitations of one-day duration following medication non-compliance for three days. Past medical history was significant for dilated cardiomyopathy with severe left ventricular dysfunction and a 25-year alcohol history. ECG revealed atrial fibrillation with fast ventricular rate (HR: 144 bpm, BP: ?/70 mmHg). Chest examination demonstrated bilateral crepitations.</p>
+        <p>Following admission, the patient was initiated on intravenous amiodarone 1.8 ml/hr via peripheral line. On Day 1, he developed pain and inflammation at the infusion site. Thrombophlebitis was confirmed clinically. The infusion was switched to a central venous catheter at the same dose, and the affected site was managed with Thrombophob ointment (heparin sodium + benzyl nicotinate) for two days.</p>
+        <h4>Causality Assessment & Discussion</h4>
+        <p>Causality assessment using Naranjo's Algorithm yielded a score of 7 — classified as a <strong>Probable Adverse Drug Reaction</strong>. The acidic pH of amiodarone (3.5–4.5) causes direct endothelial injury, and crystallisation upon infusion further irritates the venous intima.</p>
+        <p><strong>Preventive recommendations:</strong> Prefer central venous catheterisation when feasible; use large-bore cannulas in the largest available vein; maintain peripheral concentrations &lt;1.2 mg/mL; dilute with 5% glucose only; use in-line filters to prevent crystallisation; avoid antecubital fossa as the infusion site.</p>
+        <p>This case underscores the critical role of clinical pharmacists in educating healthcare teams on amiodarone-associated risks, reducing patient discomfort and preventing secondary complications including endocarditis from PIVC-related bloodstream infection.</p>
+      </div>
+      <button class="close-sample" onclick="toggleSample('s2', null, true)">Close ✕</button>
+    </div>
+
+    <!-- Card 3 — Regulatory Wide -->
+    <div class="portfolio-card portfolio-wide" onclick="toggleSample('s3', this)">
+      <div class="portfolio-card-top">
+        <div>
+          <div class="portfolio-type type-regulatory">Regulatory Writing · Clinical Trial Protocol</div>
+          <div class="portfolio-title">Paediatric RCT Protocol — Pre/Probiotics + Zinc in Acute Infectious Diarrhoea: Study Design, Methodology & Literature Review</div>
+        </div>
+        <p class="portfolio-excerpt">Full study protocol for a randomised controlled trial in paediatric patients, including structured literature review of 4 published RCTs, aims & objectives, methodology, randomisation, inclusion/exclusion criteria, and referenced per WHO/AAP clinical guidelines.</p>
+      </div>
+      <div class="portfolio-card-bottom">
+        <span class="portfolio-meta">Paediatrics · RCT Protocol · N=101 · ICH-aligned · WHO/AAP Referenced</span>
+        <div class="portfolio-tags">
+          <span class="p-tag p-tag-gold">Protocol Writing</span>
+          <span class="p-tag p-tag-teal">Literature Review</span>
+          <span class="p-tag p-tag-purple">Paediatrics</span>
+        </div>
+      </div>
+    </div>
+    <div class="sample-expanded" id="s3">
+      <h3>Paediatric RCT Protocol — Probiotics + Zinc Supplementation in Acute Infectious Diarrhoea</h3>
+      <div class="sample-meta">Clinical Trial Protocol · Randomised Controlled Trial · Paediatrics · Regulatory-Aligned Documentation</div>
+      <div class="sample-body">
+        <p><strong>Study Title:</strong> Effect of Pre + Probiotics Plus Zinc Supplementation on Clinical Outcomes of Infants and Children with Acute Infectious Diarrhoea: A Randomised Controlled Trial</p>
+        <h4>Background & Rationale</h4>
+        <p>Diarrhoeal disease remains a leading cause of under-five mortality globally, accounting for over half a million deaths in 2013, predominantly in low- and middle-income countries. The WHO defines acute diarrhoea as ≥3 loose or liquid stools per day for ≥3 days and &lt;14 days. Zinc deficiency compromises gastrointestinal epithelial function and is associated with multiple GI conditions. Zinc supplementation has been shown to enhance tight junction integrity and GI barrier function at both molecular and cellular levels.</p>
+        <h4>Literature Review Summary (4 RCTs Reviewed)</h4>
+        <p>A structured review of four published randomised controlled trials demonstrated consistent evidence supporting combined probiotic and zinc supplementation: recovery time was reduced from 2.00 to 1.34 days in the probiotics-plus-zinc group versus probiotics alone (Abdulah et al., 2024, N=100); combined treatment demonstrated significantly superior outcomes in childhood acute gastroenteritis (Yalcin, 2020, N=132); zinc or synbiotic supplementation reduced diarrhoea duration with better outcomes at 72 and 96 hours (Yazar, 2016, N=165); and stool frequency and hospital stay were significantly reduced with probiotics versus control in a double-blind RCT (Zarin, 2022, N=500).</p>
+        <h4>Study Methodology</h4>
+        <p><strong>Design:</strong> Randomised controlled trial. <strong>Site:</strong> Swamy Vivekanandha Medical College and Research Institute. <strong>Sample:</strong> N=101 (Experimental: n=50; Control: n=51). <strong>Randomisation:</strong> Computer-generated sequence with block stratification.</p>
+        <p><strong>Groups:</strong> Experimental — Prebiotics + Probiotics (S. faecalis 30M, C. butyricum 2M, B. mesentericus 1M, L. sporogenes 50M) + Zinc syrup + rehydration for 7 days. Control — Zinc supplementation + rehydration only.</p>
+        <p><strong>Follow-up:</strong> 2 weeks post-treatment. Primary endpoints: duration of diarrhoea, time to normal stool pattern. Secondary endpoints: vomiting duration, dehydration incidence, adverse events.</p>
+        <h4>References</h4>
+        <p>Protocol references 5 peer-reviewed sources from PubMed including WHO clinical guidelines and indexed journals (CEP, Translational Pediatrics, Nutrients).</p>
+      </div>
+      <button class="close-sample" onclick="toggleSample('s3', null, true)">Close ✕</button>
+    </div>
+
+    <!-- Card 4 — MedComms -->
+    <div class="portfolio-card" onclick="toggleSample('s4', this)">
+      <div class="portfolio-card-top">
+        <div>
+          <div class="portfolio-type type-medcomms">Medical Communications · Product Content</div>
+          <div class="portfolio-title">Bytec Healthcare — GeniTec Power System: Clinical Communications Copy</div>
+        </div>
+        <p class="portfolio-excerpt">Professional medical communications product copy for a clinical-grade power system — technically accurate, audience-calibrated, and concise within a 71-word brief.</p>
+      </div>
+      <div class="portfolio-card-bottom">
+        <span class="portfolio-meta">MedComms · Healthcare Technology · 71 Words</span>
+        <div class="portfolio-tags">
+          <span class="p-tag p-tag-purple">MedComms</span>
+          <span class="p-tag p-tag-teal">Product Writing</span>
+        </div>
+      </div>
+    </div>
+    <div class="sample-expanded" id="s4">
+      <h3>Bytec Healthcare — GeniTec Power System</h3>
+      <div class="sample-meta">Medical Communications Writing · Healthcare Product Content · 71-Word Brief</div>
+      <div class="sample-body">
+        <p>The GeniTec Power System delivers safe, reliable, and uninterrupted power for critical medical equipment.</p>
+        <p>Compact, portable, and easy to handle, it integrates seamlessly with Bytec carts or operates independently. Advanced NMC battery technology and hot-swap modules ensure continuous operation, while a water-resistant design supports infection control cleaning.</p>
+        <p>Stable power maintains smooth workflows, consistent equipment performance, and uninterrupted patient care, helping healthcare teams work efficiently, safely, and confidently in demanding clinical environments.</p>
+        <p>The battery features a 200 Wh high-capacity Lithium-ion battery, rechargeable via standard mains power — even while installed on the cart. Flexible charging through compatible desk and wall-mounted chargers ensures reliable power wherever it's needed.</p>
+        <p><em><strong>Writing Note:</strong> This sample demonstrates ability to communicate complex technical specifications in clear, clinical language calibrated for healthcare professional audiences — a core medical communications competency.</em></p>
+      </div>
+      <button class="close-sample" onclick="toggleSample('s4', null, true)">Close ✕</button>
+    </div>
+
+    <!-- Card 5 — Patient Education -->
+    <div class="portfolio-card" onclick="toggleSample('s5', this)">
+      <div class="portfolio-card-top">
+        <div>
+          <div class="portfolio-type type-patient">Patient Education · Surgical Explainer</div>
+          <div class="portfolio-title">Laminectomy Surgery Explained & Pre-Operative Foraminotomy Preparation</div>
+        </div>
+        <p class="portfolio-excerpt">Two patient-facing surgical education documents — written to precise word counts (100 & 115 words), translating complex spinal procedures into accessible, anxiety-reducing patient guidance.</p>
+      </div>
+      <div class="portfolio-card-bottom">
+        <span class="portfolio-meta">Patient Education · Spinal Surgery · 2 Documents</span>
+        <div class="portfolio-tags">
+          <span class="p-tag p-tag-teal">Patient Education</span>
+          <span class="p-tag p-tag-gold">Surgery</span>
+        </div>
+      </div>
+    </div>
+    <div class="sample-expanded" id="s5">
+      <h3>Patient Education — Surgical Explainers</h3>
+      <div class="sample-meta">Patient-Facing Education Material · Spinal Surgery · Two Documents at Precise Word Counts</div>
+      <div class="sample-body">
+        <h4>Laminectomy Surgery Explained (100 words)</h4>
+        <p>The procedure is performed under anaesthesia to ensure comfort and safety. Inside the spine, the opening where the nerve exits becomes narrowed, putting pressure on the nerve and causing pain or weakness. Small incisions are made, and specialised tools are used to carefully access the affected area. The bone or tissue causing the compression is precisely removed. The space is widened to relieve pressure and allow the nerve to move freely. The area is secured to help maintain spinal stability. Incisions are closed to support proper healing. This controlled procedure helps restore stability, improve movement, and support recovery.</p>
+
+        <h4>Preparing for Your Foraminotomy (115 words)</h4>
+        <p>A foraminotomy is done when small openings in your spine narrow and press on nearby nerves, causing pain, tingling, or weakness. Preparing properly before surgery helps ensure a safe and smooth recovery. When these symptoms persist, this is a safe and commonly recommended procedure to relieve pressure by creating more space for the nerves and restore movement. Before surgery, your doctor may advise imaging tests, blood work, and a full health evaluation. You may need to stop certain medications, follow fasting instructions, and arrange someone to take you home. Staying active, maintaining a healthy weight, eating well, and avoiding smoking can support better outcomes. This preparation ensures you are well-prepared and supports a smoother recovery.</p>
+        <p><em><strong>Writing Note:</strong> Both documents demonstrate strict word-count discipline, plain-language translation of surgical procedures, and patient-centred tone — essential capabilities for patient education material development.</em></p>
+      </div>
+      <button class="close-sample" onclick="toggleSample('s5', null, true)">Close ✕</button>
+    </div>
+
+    <!-- Card 6 — MedComms Dental -->
+    <div class="portfolio-card" onclick="toggleSample('s6', this)">
+      <div class="portfolio-card-top">
+        <div>
+          <div class="portfolio-type type-medcomms">MedComms · Medical Device Writing</div>
+          <div class="portfolio-title">Seiler Medical — 3D Dental Surgical Microscope Product Description</div>
+        </div>
+        <p class="portfolio-excerpt">Precision medical device communications for a dental surgical microscope — technically detailed, commercially positioned, and delivered within a 99-word brief for global client Seiler Medical.</p>
+      </div>
+      <div class="portfolio-card-bottom">
+        <span class="portfolio-meta">Medical Device · Dental · 99 Words · Client Work</span>
+        <div class="portfolio-tags">
+          <span class="p-tag p-tag-purple">Client Deliverable</span>
+          <span class="p-tag p-tag-teal">Device Writing</span>
+        </div>
+      </div>
+    </div>
+    <div class="sample-expanded" id="s6">
+      <h3>Seiler Medical — 3D Dental Surgical Microscope</h3>
+      <div class="sample-meta">Medical Device Communications · Client Deliverable · Seiler Medical / Clinical Visuals · 99 Words</div>
+      <div class="sample-body">
+        <p>The Seiler 3D Dental Surgical Microscope is an advanced visualisation system designed for dental clinics to improve precision, comfort, and treatment quality.</p>
+        <p>It works by using a high-definition 3D camera and monitor to display magnified images, enabling natural depth perception without eyepieces. Its ergonomic heads-up design, up to 28× magnification, TruHue lighting, and German optics provide clear, true-colour visualisation, while a wide field of view and deep focus improve accuracy. It also supports lag-free HD recording, streaming, and flexible mounting, making procedures smoother and more efficient.</p>
+        <p>Overall, it delivers a more precise, comfortable, and efficient solution for modern dental procedures.</p>
+        <p><em><strong>Writing Note:</strong> This real client deliverable demonstrates the ability to produce technically accurate, commercially viable medical device copy within strict word-count parameters — a critical skill for medical communications roles.</em></p>
+      </div>
+      <button class="close-sample" onclick="toggleSample('s6', null, true)">Close ✕</button>
+    </div>
+
+  </div><!-- /portfolio-grid -->
+</section>
+
+<!-- ══════════════════════════════════
+     SERVICES
+══════════════════════════════════ -->
+<section id="services">
+  <div class="section-eyebrow">Services Offered</div>
+  <div class="section-title">What I Can Deliver</div>
+  <p class="section-sub">Available for freelance, remote, contract, and full-time medical writing engagements globally.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">📋</span>
+      <div class="service-title">Regulatory Medical Writing</div>
+      <p class="service-desc">Compliant, structured regulatory documents aligned with ICH, FDA, and EMA guidelines — built for submission readiness.</p>
+      <ul class="service-deliverables">
+        <li>Clinical Study Reports (CSR) — ICH E3</li>
+        <li>Clinical Trial Protocol Sections</li>
+        <li>CTD / eCTD Module Summaries</li>
+        <li>Regulatory Document Synopses</li>
+        <li>Informed Consent Form (ICF) Drafts</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔬</span>
+      <div class="service-title">Scientific & Clinical Writing</div>
+      <p class="service-desc">Evidence-based clinical content backed by rigorous literature search and critical appraisal of peer-reviewed research.</p>
+      <ul class="service-deliverables">
+        <li>Systematic Literature Reviews</li>
+        <li>Case Reports & ADR Narratives</li>
+        <li>Clinical Abstracts & Manuscripts</li>
+        <li>Study Protocols (RCT / Observational)</li>
+        <li>Drug Monographs & Reference Documents</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📢</span>
+      <div class="service-title">Medical Communications</div>
+      <p class="service-desc">Audience-calibrated scientific communication for pharma, biotech, medical device, and healthcare companies.</p>
+      <ul class="service-deliverables">
+        <li>Product Descriptions & Datasheet Copy</li>
+        <li>Medical Device Communications</li>
+        <li>Healthcare Promotional Content</li>
+        <li>Scientific Slide Decks & Presentations</li>
+        <li>Medical Education (CME) Content</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💊</span>
+      <div class="service-title">Pharmacovigilance Writing</div>
+      <p class="service-desc">Precision safety documentation for drug surveillance, adverse event tracking, and regulatory reporting.</p>
+      <ul class="service-deliverables">
+        <li>Adverse Drug Reaction (ADR) Narratives</li>
+        <li>Pharmacovigilance Case Reports</li>
+        <li>Risk Management Documents</li>
+        <li>Safety Summary Sections</li>
+        <li>ICSR / MedWatch-style Reports</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏥</span>
+      <div class="service-title">Patient Education & Health Content</div>
+      <p class="service-desc">Clinically accurate, plain-language health content that patients understand and trust — written by someone who has counselled real patients.</p>
+      <ul class="service-deliverables">
+        <li>Patient Education Leaflets & Guides</li>
+        <li>Surgical Pre/Post-Op Instructions</li>
+        <li>Disease & Treatment Explainers</li>
+        <li>Health Blog Articles & Website Copy</li>
+        <li>Medication Information Sheets</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📁</span>
+      <div class="service-title">Medical Coding Support</div>
+      <p class="service-desc">CPC-certified precision in clinical documentation and coding support — bridging the gap between clinical content and billing accuracy.</p>
+      <ul class="service-deliverables">
+        <li>ICD-10-CM / CPT / HCPCS Coding</li>
+        <li>Clinical Documentation Review</li>
+        <li>Coding Accuracy Audit Support</li>
+        <li>Medical Record Summary Writing</li>
+        <li>Reimbursement Documentation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SKILLS
+══════════════════════════════════ -->
+<section id="skills">
+  <div class="section-eyebrow">Skills & Tools</div>
+  <div class="section-title">Technical Competencies</div>
+  <p class="section-sub">A comprehensive technical foundation spanning regulatory guidelines, clinical databases, and documentation tools.</p>
+
+  <div class="skills-layout">
+    <div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Regulatory Frameworks</div>
+        <div class="skill-tags">
+          <span class="skill-tag strong">ICH E3 (CSR)</span>
+          <span class="skill-tag strong">ICH E6 (GCP)</span>
+          <span class="skill-tag strong">ICH M4 (CTD)</span>
+          <span class="skill-tag">FDA Guidelines</span>
+          <span class="skill-tag">EMA Guidelines</span>
+          <span class="skill-tag">Good Clinical Practice</span>
+          <span class="skill-tag">eCTD Structure</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Writing Specialties</div>
+        <div class="skill-tags">
+          <span class="skill-tag strong">Clinical Study Reports</span>
+          <span class="skill-tag strong">Systematic Literature Review</span>
+          <span class="skill-tag strong">ADR / Pharmacovigilance Narratives</span>
+          <span class="skill-tag">Protocol Writing</span>
+          <span class="skill-tag">Medical Communications</span>
+          <span class="skill-tag">Patient Education</span>
+          <span class="skill-tag">Drug Monographs</span>
+          <span class="skill-tag">Medical Abstracts</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Clinical Certifications</div>
+        <div class="skill-tags">
+          <span class="skill-tag strong">CPC — Medical Coding</span>
+          <span class="skill-tag strong">Antimicrobial Stewardship (Master Cert.)</span>
+          <span class="skill-tag">BLS Certified</span>
+          <span class="skill-tag">ICD-10-CM</span>
+          <span class="skill-tag">CPT Coding</span>
+          <span class="skill-tag">HCPCS Level II</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Therapeutic Area Expertise</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Cardiology</span>
+          <span class="skill-tag">Infectious Disease</span>
+          <span class="skill-tag">Paediatrics</span>
+          <span class="skill-tag">Neurology</span>
+          <span class="skill-tag">General Medicine</span>
+          <span class="skill-tag">Gynaecology</span>
+          <span class="skill-tag">Emergency Medicine</span>
+          <span class="skill-tag">Antimicrobials</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Databases & Literature Tools</div>
+        <div class="tools-list">
+          <div class="tool-item"><span class="tool-dot"></span>PubMed</div>
+          <div class="tool-item"><span class="tool-dot"></span>Google Scholar</div>
+          <div class="tool-item"><span class="tool-dot"></span>Micromedex</div>
+          <div class="tool-item"><span class="tool-dot"></span>Lexicomp</div>
+          <div class="tool-item"><span class="tool-dot"></span>Medscape</div>
+          <div class="tool-item"><span class="tool-dot"></span>MDcalc</div>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Documentation & Formatting</div>
+        <div class="tools-list">
+          <div class="tool-item"><span class="tool-dot"></span>MS Word — Advanced</div>
+          <div class="tool-item"><span class="tool-dot"></span>Canva</div>
+          <div class="tool-item"><span class="tool-dot"></span>Reference Managers</div>
+          <div class="tool-item"><span class="tool-dot"></span>ICH eCTD Format</div>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag strong">English — Professional Fluency</span>
+          <span class="skill-tag">Tamil — Native</span>
+          <span class="skill-tag">Malayalam — Conversational</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Work Arrangement</div>
+        <div class="skill-tags">
+          <span class="skill-tag strong">Freelance</span>
+          <span class="skill-tag strong">Remote</span>
+          <span class="skill-tag strong">Contract</span>
+          <span class="skill-tag strong">Full-Time</span>
+          <span class="skill-tag">Part-Time</span>
+          <span class="skill-tag">Project-Based</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CONTACT
+══════════════════════════════════ -->
+<section id="contact">
+  <div class="section-eyebrow">Contact</div>
+  <div class="section-title">Let's Work Together</div>
+  <p class="section-sub">Available for freelance, remote, contract, and full-time medical writing opportunities globally. I typically respond within a few hours.</p>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <span class="contact-icon">📧</span>
+      <div class="contact-label">Email</div>
+      <div class="contact-value"><a href="mailto:Sakthisharevanth@gmail.com">Sakthisharevanth@gmail.com</a></div>
+    </div>
+    <div class="contact-card">
+      <span class="contact-icon">📱</span>
+      <div class="contact-label">Phone / WhatsApp</div>
+      <div class="contact-value"><a href="tel:+919994335860">+91 99943 35860</a></div>
+    </div>
+    <div class="contact-card">
+      <span class="contact-icon">🔗</span>
+      <div class="contact-label">LinkedIn</div>
+      <div class="contact-value"><a href="https://linkedin.com/in/sakthi-revanth-4b53a0301" target="_blank">linkedin.com/in/sakthi-revanth</a></div>
+    </div>
+  </div>
+
+  <div class="availability-badge">
+    <span class="avail-dot"></span>
+    Currently Available — Open to New Projects
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2026 U. Sakthi Revanth Kumar · PharmD · CPC · Medical Writer</p>
+  <span>Madurai, Tamil Nadu · Open to Remote & Global Opportunities</span>
+</footer>
+
+<script>
+function toggleSample(id, card, forceClose) {
+  const el = document.getElementById(id);
+  const isOpen = el.classList.contains('open');
+
+  // Close all
+  document.querySelectorAll('.sample-expanded.open').forEach(e => e.classList.remove('open'));
+  document.querySelectorAll('.portfolio-card').forEach(c => c.style.borderColor = '');
+
+  if (!isOpen && !forceClose) {
+    el.classList.add('open');
+    if (card) card.style.borderColor = 'rgba(34,211,238,0.5)';
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+// Smooth nav highlight
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? '#22d3ee' : '';
+  });
+});
+</script>
+
+</body>
+</html>
